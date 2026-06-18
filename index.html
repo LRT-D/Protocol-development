@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aan de slag met een praktijkprotocol - Workshop 1</title>
+  <style>
+    :root{
+      --teal:#09677d;
+      --teal2:#14aa86;
+      --light:#e8f6f8;
+      --blue:#bfe4f3;
+      --peach:#f6dfd0;
+      --green:#dff4d8;
+      --orange:#ef6c2e;
+      --ink:#1f2933;
+      --muted:#667085;
+      --border:#c8d2dc;
+      --bg:#f6f9fb;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+    header.hero{background:linear-gradient(135deg,var(--teal2),var(--teal));color:white;padding:48px 18px 56px;text-align:center}
+    header.hero .small{letter-spacing:.04em;text-transform:uppercase;font-weight:700;opacity:.9}
+    h1{font-size:clamp(2rem,5vw,4rem);line-height:1.05;margin:.35em auto;max-width:980px;font-family:Georgia, 'Times New Roman', serif;font-weight:500}
+    header.hero h2{font-size:clamp(1.1rem,2.5vw,1.7rem);font-weight:500;margin:0 auto;max-width:900px}
+    .wrap{max-width:1080px;margin:-28px auto 56px;padding:0 18px}
+    .toolbar{position:sticky;top:0;z-index:10;background:rgba(246,249,251,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    button,.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:white;box-shadow:0 2px 8px rgba(0,0,0,.12);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+    button.secondary{background:white;color:var(--teal);border:1px solid var(--border);box-shadow:none}
+    button.danger{background:#fff;color:#b42318;border:1px solid #fecdca;box-shadow:none}
+    section.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px;margin:22px 0;box-shadow:0 8px 26px rgba(16,24,40,.06)}
+    .section-title{background:var(--teal);color:white;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:1.65rem;font-weight:700;border-radius:10px;padding:9px 14px;margin:0 0 20px}
+    h3{font-size:1.35rem;margin:22px 0 10px}
+    .hint{color:var(--muted);font-size:.96rem;margin:.2rem 0 1rem}
+    label{font-weight:700;display:block;margin:15px 0 6px}
+    input[type="text"], input[type="number"], textarea, select{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 13px;font:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:110px;resize:vertical}
+    .short{max-width:360px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    @media(max-width:820px){.grid,.grid3,.grid4{grid-template-columns:1fr}.wrap{padding:0 12px}section.card{padding:20px}.toolbar{position:static}}
+    table{width:100%;border-collapse:collapse;margin:14px 0;border:1px solid var(--border);background:white}
+    th,td{border:1px solid var(--border);padding:10px;vertical-align:top}
+    th{background:#d8edf6;text-align:left}
+    .table-wrap{overflow-x:auto}
+    .cell-input{border:0!important;border-radius:0!important;padding:8px!important;min-height:46px;background:transparent!important}
+    .calc{background:#f8fbfd;border-radius:14px;padding:14px;border:1px dashed var(--border)}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+    .radio-pill{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:10px 13px;background:#fff;font-weight:700;cursor:pointer}
+    .radio-pill input{accent-color:var(--teal)}
+    .info-box{background:#f8fbfd;border-left:5px solid var(--teal);border-radius:14px;padding:14px 16px;margin:16px 0}
+    .three-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .three-info article{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fff}
+    .three-info h4{margin:0 0 8px;background:#cdebf4;padding:7px;border-radius:8px;text-align:center}
+    ul{padding-left:1.2rem}
+    .smart-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .smart-list label{border:1px solid var(--border);background:#fff;border-radius:14px;padding:12px;margin:0;display:flex;gap:8px;align-items:center}
+    .smart-list input{accent-color:var(--teal)}
+    @media(max-width:1000px){.three-info{grid-template-columns:1fr}.smart-list{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.smart-list{grid-template-columns:1fr}}
+    .add-row{margin-top:6px;background:white;color:var(--teal);border:1px solid var(--border);box-shadow:none}
+    .delete-row{background:#fff;color:#b42318;border:1px solid #fecdca;border-radius:8px;padding:6px 8px;box-shadow:none}
+    footer{color:var(--muted);font-size:.9rem;text-align:center;padding:28px 18px 44px}
+    .print-only{display:none}
+    @media print{
+      body{background:#fff}.toolbar{display:none}.wrap{max-width:none;margin:0;padding:0}.card{break-inside:avoid;box-shadow:none!important;border-color:#999!important;border-radius:0!important}button{display:none}.print-only{display:block}header.hero{padding:24px 12px}.section-title{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      input,textarea,select{border:1px solid #999!important}
+    }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="small">Werkbundel online versie</div>
+  <h1>Aan de slag met een praktijkprotocol</h1>
+  <h2>Workshop 1: doelstelling, doelgroep en indicatoren</h2>
+</header>
+
+<div class="toolbar" aria-label="Werkbundel acties">
+  <button type="button" onclick="downloadFilledWorkbook()">Download ingevulde versie</button>
+  <button type="button" class="secondary" onclick="window.print()">Afdrukken / bewaren als PDF</button>
+  <button type="button" class="secondary" onclick="saveNow(true)">Bewaar tussentijds</button>
+  <button type="button" class="danger" onclick="clearForm()">Wis alle antwoorden</button>
+</div>
+
+<main class="wrap">
+<form id="workbook" autocomplete="on">
+  <section class="card" id="volume">
+    <h2 class="section-title">Volume</h2>
+    <label for="doelgroep">Voor welke patiënten gaan jullie een protocol ontwikkelen?</label>
+    <textarea id="doelgroep" name="Voor welke patiënten gaan jullie een protocol ontwikkelen?" placeholder="Omschrijf de doelgroep..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="doelgroep_grootte">Hoe groot is deze doelgroep?</label>
+        <input id="doelgroep_grootte" name="Hoe groot is deze doelgroep?" type="text" placeholder="Bijvoorbeeld: 120 patiënten">
+      </div>
+      <div>
+        <label for="werkuren_per_patient">Hoeveel werkuren zijn nodig voor zorg aan 1 patiënt gedurende 1 jaar?</label>
+        <input id="werkuren_per_patient" name="Werkuren per patiënt per jaar" type="text" placeholder="Inclusief administratie">
+      </div>
+    </div>
+
+    <label>Wat zijn de kenmerken van deze specifieke doelgroep?</label>
+    <div class="grid">
+      <input name="Kenmerk doelgroep 1" type="text" placeholder="Kenmerk 1">
+      <input name="Kenmerk doelgroep 2" type="text" placeholder="Kenmerk 2">
+      <input name="Kenmerk doelgroep 3" type="text" placeholder="Kenmerk 3">
+      <input name="Kenmerk doelgroep 4" type="text" placeholder="Kenmerk 4">
+    </div>
+  </section>
+
+  <section class="card" id="resources">
+    <h2 class="section-title">Resources</h2>
+    <p class="hint">Denk aan interne en externe disciplines zoals huisarts, verpleegkundige, onthaalmedewerker, diëtist, podoloog, sociaal werker, cardioloog, endocrinoloog, kinesist, oftalmoloog, BOV-coach, thuisverpleging...</p>
+    <div class="grid">
+      <div>
+        <label>Interne disciplines</label>
+        <textarea name="Interne disciplines" placeholder="Noteer de interne disciplines..."></textarea>
+      </div>
+      <div>
+        <label>Externe disciplines</label>
+        <textarea name="Externe disciplines" placeholder="Noteer de externe disciplines..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="balans">
+    <h2 class="section-title">Volume/resource balans</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th colspan="3">Volume</th></tr><tr><th>Aantal patiënten</th><th>Uur/jaar/patiënt</th><th>Totale werkbelasting</th></tr></thead>
+        <tbody><tr><td><input class="cell-input" name="Volume - aantal patiënten" type="text"></td><td><input class="cell-input" name="Volume - uur per jaar per patiënt" type="text"></td><td><input class="cell-input" name="Volume - totale werkbelasting" type="text"></td></tr></tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table id="resourcesTable">
+        <thead><tr><th colspan="5">Resources</th></tr><tr><th>Discipline</th><th>Aantal</th><th>Uur/week per zorgverlener</th><th>Totaal op 48 weken</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button type="button" class="add-row" onclick="addResourceRow()">Rij toevoegen</button>
+    <label for="resources_totaal">Totaal beschikbare werkuren/resources</label>
+    <input id="resources_totaal" name="Totaal beschikbare werkuren/resources" type="text">
+
+    <label>Hoe haalbaar is de volume/resource balans voor jullie?</label>
+    <div class="pillrow">
+      <label class="radio-pill"><input type="radio" name="Haalbaarheid volume/resource balans" value="Niet haalbaar"> Niet haalbaar</label>
+      <label class="radio-pill"><input type="radio" name="Haalbaarheid volume/resource balans" value="Ik weet het niet"> Ik weet het niet</label>
+      <label class="radio-pill"><input type="radio" name="Haalbaarheid volume/resource balans" value="Haalbaar"> Haalbaar</label>
+    </div>
+    <textarea name="Reflectie haalbaarheid" placeholder="Wat betekent deze inschatting voor jullie volgende stappen?"></textarea>
+  </section>
+
+  <section class="card" id="taakverdeling">
+    <h2 class="section-title">Visie op taakverdeling</h2>
+    <label for="visie_taakverdeling">Wat is jullie algemene visie op taakverdeling binnen een multidisciplinair team?</label>
+    <textarea id="visie_taakverdeling" name="Algemene visie op taakverdeling"></textarea>
+
+    <div class="grid">
+      <div><label>Welke rol kan een onthaalmedewerker opnemen binnen het protocol?</label><textarea name="Rol onthaalmedewerker"></textarea></div>
+      <div><label>Welke rol kan een verpleegkundige opnemen binnen het protocol?</label><textarea name="Rol verpleegkundige"></textarea></div>
+      <div><label>Welke rol moet een huisarts opnemen binnen het protocol?</label><textarea name="Rol huisarts"></textarea></div>
+      <div><label>Welke taken/rol kan een andere discipline opnemen?</label><input name="Andere discipline 1" type="text" placeholder="Discipline"><textarea name="Taken/rol andere discipline 1"></textarea></div>
+      <div><label>Welke taken kan nog een discipline opnemen?</label><input name="Andere discipline 2" type="text" placeholder="Discipline"><textarea name="Taken andere discipline 2"></textarea></div>
+    </div>
+  </section>
+
+  <section class="card" id="projectteam">
+    <h2 class="section-title">Het projectteam</h2>
+    <div class="table-wrap">
+      <table id="teamTable"><thead><tr><th>Naam</th><th>Discipline</th><th>Rol in het team</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+    <button type="button" class="add-row" onclick="addTeamRow()">Teamlid toevoegen</button>
+    <label for="samenkomst_projectteam">Hoe vaak komt het projectteam samen?</label>
+    <input id="samenkomst_projectteam" name="Hoe vaak komt het projectteam samen?" type="text" placeholder="Bijvoorbeeld: tweewekelijks, maandelijks...">
+  </section>
+
+  <section class="card" id="indicatoren-uitleg">
+    <h2 class="section-title">Het evaluatieplan</h2>
+    <div class="three-info">
+      <article><h4>Structuurindicatoren</h4><p>Meten de organisatie, middelen en mensen die nodig zijn om de zorg te kunnen leveren. Ze zeggen iets over de voorwaarden, niet over wat daadwerkelijk gebeurt of wat het effect is.</p><ul><li>Aanwezigheid van een protocol</li><li>Voldoende personeel</li><li>Competenties team</li><li>Gebruiksvriendelijke EMD-software</li></ul></article>
+      <article><h4>Procesindicatoren</h4><p>Meten of de gewenste handelingen of stappen in de zorgverlening worden uitgevoerd zoals bedoeld. Ze geven inzicht in hoe goed het protocol wordt opgevolgd.</p><ul><li>% patiënten met DM bij wie 2 keer per jaar HbA1C gemeten werd</li><li>% patiënten met DM/CNI met jaarlijks urinestaal</li><li>Aantal consultaties door huisarts/verpleegkundige</li></ul></article>
+      <article><h4>Uitkomstindicatoren</h4><p>Meten het eindresultaat voor patiënt, medewerker of organisatie en zeggen iets over de effectiviteit.</p><ul><li>Klinische parameters</li><li>Levenskwaliteit</li><li>Jobtevredenheid</li><li>Stress bij medewerkers</li><li>Financiële winst</li></ul></article>
+    </div>
+    <details class="info-box"><summary><strong>Voorbeeld evaluatieplan: diabetes</strong></summary><p><strong>Doelstellingen:</strong> proactieve zorg, regelmatige follow-up, verbeteren van multidisciplinaire samenwerking.</p><div class="grid3"><div><strong>Structuur</strong><ul><li>Duidelijke taakomschrijving en verdeling van verantwoordelijkheden</li><li>Protocollen voorstellen en bespreken op teamvergaderingen</li><li>Aantal aangeboden groepssessies</li></ul></div><div><strong>Proces</strong><ul><li># patiënten met 1 voetcontrole/jaar</li><li># patiënten met minstens 2 HbA1C-bepalingen/jaar</li><li># patiënten minstens 1 keer bij HA/VPK per jaar</li></ul></div><div><strong>Uitkomst</strong><ul><li>Tevredenheid van het team over de organisatie van diabeteszorg</li></ul></div></div></details>
+    <details class="info-box"><summary><strong>Voorbeeld evaluatieplan: screening baarmoederhalskanker</strong></summary><p><strong>Doelstellingen:</strong> proactieve screening, verpleegkundige coördinatie.</p><div class="grid3"><div><strong>Structuur</strong><ul><li>Flowchart aanwezig in elk kabinet</li><li>Afnamemateriaal aanwezig</li><li>Verpleegkundige volgde opleiding</li></ul></div><div><strong>Proces</strong><ul><li>Aantal vrouwen naar wie uitnodiging werd verstuurd</li><li>Aantal vrouwen die ingingen op de uitnodiging</li><li>Aantal weigeringen en niet-bereikte vrouwen</li><li>Vervolgactie na afwijkende uitstrijkjes</li></ul></div><div><strong>Uitkomst</strong><ul><li>Verhouding vpk-geleide en arts-geleide consultaties</li><li>Tevredenheid van team en patiënt</li></ul></div></div></details>
+  </section>
+
+  <section class="card" id="evaluatieplan">
+    <h2 class="section-title">Jullie evaluatieplan</h2>
+    <div class="table-wrap">
+      <table id="evaluationTable">
+        <thead><tr><th>Evaluatieniveau</th><th>Evaluatiecriteria</th><th>Wanneer ga je dit meten?</th><th>Waar ga je deze info vinden?</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button type="button" class="add-row" onclick="addEvaluationRow('Structuurniveau')">Structuurindicator toevoegen</button>
+    <button type="button" class="add-row" onclick="addEvaluationRow('Procesniveau')">Procesindicator toevoegen</button>
+    <button type="button" class="add-row" onclick="addEvaluationRow('Uitkomstniveau')">Uitkomstindicator toevoegen</button>
+  </section>
+
+  <section class="card" id="indicator-query">
+    <h2 class="section-title">Indicatoren en query</h2>
+    <div class="table-wrap">
+      <table id="queryTable"><thead><tr><th>Indicator</th><th>Query</th><th>Populatie waarover je iets wil zeggen</th><th>Populatie die je hebt bereikt</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+    <button type="button" class="add-row" onclick="addQueryRow()">Indicator/query toevoegen</button>
+  </section>
+
+  <section class="card" id="smart">
+    <h2 class="section-title">SMART doelstelling</h2>
+    <p>Formuleer hier de doelstelling die je wil bereiken met het praktijkprotocol. Doe dit volgens het SMART-principe: concreet, specifiek, evalueerbaar en met een duidelijke timing.</p>
+    <label for="smart_doelstelling">SMART-doelstelling</label>
+    <textarea id="smart_doelstelling" name="SMART-doelstelling" placeholder="Formuleer jullie doelstelling..."></textarea>
+    <label>Controleer of de doelstelling SMART is</label>
+    <div class="smart-list">
+      <label><input type="checkbox" name="SMART check" value="Specifiek"> Specifiek</label>
+      <label><input type="checkbox" name="SMART check" value="Meetbaar"> Meetbaar</label>
+      <label><input type="checkbox" name="SMART check" value="Acceptabel"> Acceptabel</label>
+      <label><input type="checkbox" name="SMART check" value="Realistisch"> Realistisch</label>
+      <label><input type="checkbox" name="SMART check" value="Tijdsgebonden"> Tijdsgebonden</label>
+    </div>
+  </section>
+</form>
+</main>
+
+<footer>
+  <p>Deze online werkbundel bevat de onderdelen tot en met de SMART-doelstelling. Het to-do lijstje en de onderdelen erna zijn bewust weggelaten.</p>
+</footer>
+
+<script>
+const STORAGE_KEY = 'werkbundel_praktijkprotocol_workshop1_v1';
+
+function esc(s){return String(s ?? '').replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');}
+function makeInput(name, value='', type='text'){
+  return `<input class="cell-input" name="${esc(name)}" type="${type}" value="${esc(value)}">`;
+}
+function makeTextarea(name, value=''){
+  return `<textarea class="cell-input" name="${esc(name)}">${esc(value)}</textarea>`;
+}
+function removeRow(btn){ btn.closest('tr').remove(); saveNow(false); }
+
+function addResourceRow(data={}){
+  const tb = document.querySelector('#resourcesTable tbody');
+  const n = tb.children.length + 1;
+  tb.insertAdjacentHTML('beforeend', `<tr><td>${makeInput('Resource discipline '+n, data.discipline)}</td><td>${makeInput('Resource aantal '+n, data.aantal)}</td><td>${makeInput('Resource uur/week per zorgverlener '+n, data.uren)}</td><td>${makeInput('Resource totaal op 48 weken '+n, data.totaal)}</td><td><button type="button" class="delete-row" onclick="removeRow(this)">Verwijder</button></td></tr>`);
+}
+function addTeamRow(data={}){
+  const tb = document.querySelector('#teamTable tbody');
+  const n = tb.children.length + 1;
+  tb.insertAdjacentHTML('beforeend', `<tr><td>${makeInput('Projectteam naam '+n, data.naam)}</td><td>${makeInput('Projectteam discipline '+n, data.discipline)}</td><td>${makeInput('Projectteam rol '+n, data.rol)}</td><td><button type="button" class="delete-row" onclick="removeRow(this)">Verwijder</button></td></tr>`);
+}
+function addEvaluationRow(level='Structuurniveau', data={}){
+  const tb = document.querySelector('#evaluationTable tbody');
+  const n = tb.children.length + 1;
+  tb.insertAdjacentHTML('beforeend', `<tr><td><select name="Evaluatieniveau ${n}"><option ${level==='Structuurniveau'?'selected':''}>Structuurniveau</option><option ${level==='Procesniveau'?'selected':''}>Procesniveau</option><option ${level==='Uitkomstniveau'?'selected':''}>Uitkomstniveau</option></select></td><td>${makeTextarea('Evaluatiecriteria '+n, data.criteria)}</td><td>${makeTextarea('Wanneer meten '+n, data.wanneer)}</td><td>${makeTextarea('Waar info vinden '+n, data.waar)}</td><td><button type="button" class="delete-row" onclick="removeRow(this)">Verwijder</button></td></tr>`);
+}
+function addQueryRow(data={}){
+  const tb = document.querySelector('#queryTable tbody');
+  const n = tb.children.length + 1;
+  tb.insertAdjacentHTML('beforeend', `<tr><td>${makeTextarea('Indicator '+n, data.indicator)}</td><td>${makeTextarea('Query '+n, data.query)}</td><td>${makeTextarea('Populatie waarover je iets wil zeggen '+n, data.pop1)}</td><td>${makeTextarea('Populatie die je hebt bereikt '+n, data.pop2)}</td><td><button type="button" class="delete-row" onclick="removeRow(this)">Verwijder</button></td></tr>`);
+}
+
+function collectData(){
+  const form = document.getElementById('workbook');
+  const rows = [];
+  const grouped = {};
+  const els = Array.from(form.querySelectorAll('input, textarea, select'));
+  for(const el of els){
+    if(!el.name) continue;
+    let value = '';
+    if(el.type === 'radio' || el.type === 'checkbox'){
+      if(!el.checked) continue;
+      value = el.value;
+    } else value = el.value;
+    if(!value) continue;
+    if(grouped[el.name]) grouped[el.name].push(value); else grouped[el.name]=[value];
+  }
+  Object.entries(grouped).forEach(([k,v]) => rows.push({vraag:k, antwoord:v.join(', ')}));
+  return rows;
+}
+function saveNow(showMessage=false){
+  const state = {html: document.getElementById('workbook').innerHTML, values: collectAllValues(), savedAt: new Date().toISOString()};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if(showMessage) alert('Je antwoorden zijn lokaal in deze browser bewaard.');
+}
+function collectAllValues(){
+  return Array.from(document.querySelectorAll('#workbook input, #workbook textarea, #workbook select')).map((el, idx)=>({idx, name:el.name, type:el.type, value:el.value, checked:el.checked}));
+}
+function restore(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw){initDefaultRows(); return;}
+  try{
+    const state = JSON.parse(raw);
+    if(state.html) document.getElementById('workbook').innerHTML = state.html;
+    const els = Array.from(document.querySelectorAll('#workbook input, #workbook textarea, #workbook select'));
+    (state.values||[]).forEach(item => { const el = els[item.idx]; if(!el) return; el.value = item.value || ''; if(item.type==='checkbox'||item.type==='radio') el.checked = !!item.checked; });
+  }catch(e){initDefaultRows();}
+}
+function initDefaultRows(){
+  for(let i=0;i<4;i++) addResourceRow();
+  for(let i=0;i<5;i++) addTeamRow();
+  for(let i=0;i<2;i++) addEvaluationRow('Structuurniveau');
+  for(let i=0;i<4;i++) addEvaluationRow('Procesniveau');
+  for(let i=0;i<2;i++) addEvaluationRow('Uitkomstniveau');
+  for(let i=0;i<5;i++) addQueryRow();
+}
+function clearForm(){
+  if(!confirm('Alle ingevulde antwoorden wissen?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+function download(filename, content, type='text/html'){
+  const blob = new Blob([content], {type:type+';charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 1000);
+}
+function downloadFilledWorkbook(){
+  saveNow(false);
+  const rows = collectData();
+  const now = new Date().toLocaleString('nl-BE');
+  const tableRows = rows.length ? rows.map(r=>`<tr><th>${esc(r.vraag)}</th><td>${esc(r.antwoord).replace(/\n/g,'<br>')}</td></tr>`).join('') : '<tr><td colspan="2">Er werden nog geen antwoorden ingevuld.</td></tr>';
+  const content = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Ingevulde werkbundel - Workshop 1</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5;margin:36px;color:#1f2933}h1{color:#09677d}table{width:100%;border-collapse:collapse}th,td{border:1px solid #c8d2dc;padding:10px;vertical-align:top}th{width:35%;background:#e8f6f8;text-align:left}@media print{button{display:none}}</style></head><body><button onclick="window.print()">Afdrukken / bewaren als PDF</button><h1>Ingevulde werkbundel</h1><h2>Aan de slag met een praktijkprotocol - Workshop 1</h2><p><strong>Gegenereerd op:</strong> ${esc(now)}</p><table>${tableRows}</table></body></html>`;
+  download('ingevulde_werkbundel_workshop_1.html', content);
+}
+
+document.addEventListener('input', () => saveNow(false));
+restore();
+</script>
+</body>
+</html>
